@@ -229,6 +229,34 @@ namespace UnityGameFramework.Editor.ResourceTools
                     xmlResources.AppendChild(xmlElement);
                 }
 
+                string urpShaderName = "URP_Shaders";
+                bool foundURPDir = false;
+                foreach (Resource resource in m_Resources.Values)
+                {
+                    if (resource.Name == urpShaderName)
+                    {
+                        foundURPDir = true;
+                        break;
+                    }
+                }
+
+                if (!foundURPDir)
+                {
+                    xmlElement = xmlDocument.CreateElement("Resource");
+                    xmlAttribute = xmlDocument.CreateAttribute("Name");
+                    xmlAttribute.Value = urpShaderName;
+                    xmlElement.Attributes.SetNamedItem(xmlAttribute);
+
+                    xmlAttribute = xmlDocument.CreateAttribute("LoadType");
+                    xmlAttribute.Value = "0";
+                    xmlElement.Attributes.SetNamedItem(xmlAttribute);
+                    xmlAttribute = xmlDocument.CreateAttribute("Packed");
+                    xmlAttribute.Value = "False";
+                    xmlElement.Attributes.SetNamedItem(xmlAttribute);
+
+                    xmlResources.AppendChild(xmlElement);
+                }
+
                 SortedDictionary<string, Asset> sortedDict = new SortedDictionary<string, Asset>(StringComparer.Ordinal);
 
                 foreach (Asset asset in m_Assets.Values)
@@ -253,6 +281,47 @@ namespace UnityGameFramework.Editor.ResourceTools
                     }
 
                     xmlAssets.AppendChild(xmlElement);
+                }
+
+                string[] urpShaderPaths = new[]
+                {
+                    "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader",
+                    "Packages/com.unity.render-pipelines.universal/Shaders/SimpleLit.shader",
+                    "Packages/com.unity.render-pipelines.universal/Shaders/Unlit.shader"
+                };
+
+                List<string> needAddGUID = new List<string>();
+                foreach (string path in urpShaderPaths)
+                {
+                    string guid = AssetDatabase.AssetPathToGUID(path);
+                    bool found = false;
+
+                    foreach (Asset asset in sortedDict.Values)
+                    {
+                        if (asset.Guid == guid)
+                        {
+                            found = true;
+                            continue;
+                        }
+                    }
+
+                    if (!found)
+                    {
+                        needAddGUID.Add(guid);
+                    }
+                }
+
+                foreach (var guid in needAddGUID)
+                {
+                    xmlElement = xmlDocument.CreateElement("Asset");
+                    xmlAttribute = xmlDocument.CreateAttribute("Guid");
+                    xmlAttribute.Value = guid;
+                    xmlElement.Attributes.SetNamedItem(xmlAttribute);
+                    xmlAttribute = xmlDocument.CreateAttribute("ResourceName");
+                    xmlAttribute.Value = urpShaderName;
+                    xmlElement.Attributes.SetNamedItem(xmlAttribute);
+
+                    xmlAssets.AppendChild(xmlElement); 
                 }
 
                 string configurationDirectoryName = Path.GetDirectoryName(m_ConfigurationPath);
