@@ -288,8 +288,8 @@ namespace UnityGameFramework.Editor.ResourceTools
                     "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader",
                     "Packages/com.unity.render-pipelines.universal/Shaders/SimpleLit.shader",
                     "Packages/com.unity.render-pipelines.universal/Shaders/Unlit.shader",
-                    "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8Billboard.shadersubgraph",
-                    "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8InterpolatedNormals.shadersubgraph",
+                    // "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8Billboard.shadersubgraph",
+                    // "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8InterpolatedNormals.shadersubgraph",
                 };
 
                 List<string> needAddGUID = new List<string>();
